@@ -1,16 +1,15 @@
 import type { Metadata } from 'next'
-import './globals.css'
 
 const SITE = 'https://poojakushwah.com'
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
   title: {
-    default: 'Pooja Kushwah · Senior Full Stack Engineer · Full-Stack & AI · Dubai',
+    default: 'Pooja Kushwah · Senior Full Stack Engineer in Dubai',
     template: '%s · Pooja Kushwah',
   },
   description:
-    'Pooja Kushwah is a Senior Full Stack Engineer based in Dubai, open to new roles. 7+ years owning full-stack and AI products end to end with React, Next.js, Node.js, Go and AWS, from a 500K+ user platform in Europe to a ride-hailing platform built from zero in Delhi.',
+    'Pooja Kushwah, Senior Full Stack Engineer in Dubai, open to new roles. 7+ years shipping full-stack and AI products with React, Next.js, Node.js, Go and AWS.',
   keywords: [
     'Pooja Kushwah',
     'Pooja Kushwah portfolio',
@@ -31,7 +30,7 @@ export const metadata: Metadata = {
   publisher: 'Pooja Kushwah',
   alternates: { canonical: '/' },
   openGraph: {
-    title: 'Pooja Kushwah · Senior Full Stack Engineer · Full-Stack & AI',
+    title: 'Pooja Kushwah · Senior Full Stack Engineer in Dubai',
     description:
       'Give me a problem no one wants to touch. I will ship it. 7+ years, 5 companies, 1 startup co-founded, 500K+ users served.',
     url: SITE,
@@ -41,7 +40,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Pooja Kushwah · Senior Full Stack Engineer · Full-Stack & AI',
+    title: 'Pooja Kushwah · Senior Full Stack Engineer in Dubai',
     description:
       'Give me a problem no one wants to touch. I will ship it. 7+ years, 5 companies, 1 startup co-founded, 500K+ users served.',
   },
@@ -59,10 +58,11 @@ export const metadata: Metadata = {
 }
 
 const personJsonLd = {
-  '@context': 'https://schema.org',
   '@type': 'Person',
+  '@id': `${SITE}/#person`,
   name: 'Pooja Kushwah',
   url: SITE,
+  image: `${SITE}/opengraph-image`,
   jobTitle: 'Senior Full Stack Engineer',
   description:
     'Senior Full Stack Engineer with 7+ years of full-stack and AI engineering across React, Next.js, Node.js, Go and AWS. Takes products from spec to production with full ownership.',
@@ -90,11 +90,19 @@ const personJsonLd = {
 }
 
 const websiteJsonLd = {
-  '@context': 'https://schema.org',
   '@type': 'WebSite',
+  '@id': `${SITE}/#website`,
   name: 'Pooja Kushwah',
   url: SITE,
   description: 'Portfolio of Pooja Kushwah, Senior Full Stack Engineer in Dubai.',
+}
+
+const profileJsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    websiteJsonLd,
+    { '@type': 'ProfilePage', url: SITE, isPartOf: { '@id': websiteJsonLd['@id'] }, mainEntity: personJsonLd },
+  ],
 }
 
 export default function RootLayout({
@@ -103,10 +111,12 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body suppressHydrationWarning className="bg-bg text-ink font-sans">
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }} />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }} />
+    <html lang="en" className="still" suppressHydrationWarning>
+      <head>
+        <link rel="preload" href="/fonts/national-park.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+      </head>
+      <body suppressHydrationWarning>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(profileJsonLd) }} />
         {children}
       </body>
     </html>

@@ -1,0 +1,251 @@
+@font-face {
+  font-family: 'National Park';
+  src: url(/fonts/national-park.woff2) format('woff2');
+  font-weight: 200 800;
+  font-display: swap;
+}
+/* Shared structure. Colour, type and composition live in each theme's own file. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+:root {
+  --stage: 100svh;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  scrollbar-width: none;
+}
+html::-webkit-scrollbar {
+  display: none;
+}
+body {
+  background: var(--ground);
+  color: var(--ink);
+  overflow-x: clip;
+}
+ul {
+  list-style: none;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+img {
+  display: block;
+}
+:focus-visible {
+  outline: 2.5px solid var(--accent);
+  outline-offset: 4px;
+}
+.arrow {
+  display: inline-block;
+  width: 0.95em;
+  height: 0.62em;
+  margin: 0 0.16em;
+  vertical-align: 0.02em;
+}
+
+#probe {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 100svh;
+  visibility: hidden;
+  pointer-events: none;
+}
+#world,
+#backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--stage);
+}
+#backdrop {
+  background: url(/journey/art/still.webp) 50% 50% / cover;
+}
+@media (orientation: portrait) {
+  #backdrop {
+    background-image: url(/journey/art/still-tall.webp);
+  }
+}
+#world {
+  transition: opacity 0.5s;
+}
+.loading #world {
+  opacity: 0;
+}
+.loading body {
+  overflow: hidden;
+  height: 100svh;
+}
+.loading #page {
+  pointer-events: none;
+}
+#page {
+  position: relative;
+  z-index: 1;
+}
+[tabindex='-1']:focus-visible {
+  outline: none;
+}
+
+/* the loading screen: one clear picture in the middle, everything else far in the background */
+#page,
+#backdrop {
+  transition: opacity 0.7s;
+}
+.loading #page {
+  opacity: 0.025;
+}
+.loading #backdrop {
+  opacity: 0.16;
+}
+#loading {
+  position: fixed;
+  z-index: 80;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  text-align: center;
+  transition:
+    opacity 0.45s,
+    visibility 0.45s;
+}
+#loading .picture {
+  position: relative;
+  width: min(300px, 70vw);
+}
+#loading svg {
+  position: relative;
+  display: block;
+  width: 100%;
+}
+#loading .peaks {
+  stroke: var(--ink);
+  stroke-width: 4;
+}
+#loading .road {
+  stroke: rgba(20, 54, 60, 0.16);
+  stroke-width: 9;
+}
+#loading .done {
+  stroke: var(--accent);
+  stroke-width: 9;
+  stroke-dasharray: 100 200;
+  stroke-dashoffset: 100;
+  transition: stroke-dashoffset 0.3s;
+}
+#loading .sun {
+  position: absolute;
+  left: 43.5%;
+  top: 5%;
+  width: 15%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #f2a65a;
+  animation: glow 1.5s ease-in-out infinite alternate;
+}
+@keyframes glow {
+  from {
+    transform: scale(0.82);
+  }
+  to {
+    transform: scale(1.12);
+  }
+}
+#loading p {
+  margin-top: 22px;
+  font-size: clamp(26px, 3vw, 34px);
+  font-weight: 740;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+#loading b {
+  min-height: 1.4em;
+  margin-top: 6px;
+  font-size: 20px;
+  font-weight: 640;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+}
+html:not(.loading) #loading {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.nav {
+  position: fixed;
+  z-index: 40;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.nav nav {
+  display: flex;
+}
+.drive {
+  position: relative;
+}
+.drive .stage {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--stage);
+  overflow: hidden;
+}
+/* Pieces are laid out flat here, then carried into the valley by a transform. */
+[data-depth] {
+  position: absolute;
+  transform-origin: 0 0;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+html:not(.still) .stop [data-depth] {
+  visibility: hidden;
+}
+.painted {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* Plain version: reduced motion, or no 3D */
+.still #world {
+  display: none;
+}
+.still #backdrop {
+  position: absolute;
+}
+.still .drive {
+  height: auto !important;
+}
+.still .drive .stage {
+  position: static;
+  height: auto;
+  overflow: clip;
+}
+.still [data-depth] {
+  position: relative;
+  will-change: auto;
+}
+.still .painted {
+  position: static;
+  width: auto;
+  height: auto;
+  clip-path: none;
+}

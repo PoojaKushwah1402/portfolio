@@ -1,0 +1,73 @@
+// Light and colour of the valley. The drive starts in late afternoon and ends with the sun on the ridge.
+export const snowValley = {
+  sun: '#ffd9ae',
+  amb: '#a3c2ea',
+  gnd: '#a8b2cc',
+  zen: '#6f9acb',
+  mid: '#b9cde2',
+  hor: '#ffe6cc',
+  glow: '#ffc085',
+  cloud: '#fff0e2',
+  rock: '#737a92',
+  snow: '#f8f7f7',
+  pine: '#26383c',
+  asphalt: '#1d3a42',
+  paint: '#fbeed2',
+  pole: '#b23f2a',
+  post: '#5a4636',
+}
+export const afternoon = {
+  az: 0.07,
+  el: 0.17,
+  sunI: 2.1,
+  ambI: 0.66,
+  glowI: 0.62,
+  glowK: [8, 9, 0.62, 0.6],
+  disk: 5,
+  rockT: 0.34,
+  exposure: 0.9,
+}
+export const sunset = {
+  az: 0.07,
+  el: 0.075,
+  sunI: 2.5,
+  ambI: 0.56,
+  glowI: 0.95,
+  glowK: [5, 6.5, 0.85, 0.8],
+  disk: 5,
+  rockT: 0.34,
+  exposure: 0.88,
+  sun: '#ffb878',
+  amb: '#9db4e6',
+  zen: '#5f86bf',
+  mid: '#b4bfdc',
+  hor: '#ffd0a0',
+  glow: '#ff9a5c',
+}
+/** The last light, for the end of the page: the sun touches the ridge, the valley lies in its own violet shade. */
+export const dusk = {
+  az: 0.07,
+  el: 0.05,
+  sunI: 2.1,
+  ambI: 0.6,
+  glowI: 1.15,
+  glowK: [2.6, 4.2, 0.9, 0.9],
+  disk: 4,
+  rockT: 0.34,
+  exposure: 0.9,
+  sun: '#ff9a62',
+  amb: '#a7a2dc',
+  zen: '#8089c4',
+  mid: '#d3a9c2',
+  hor: '#ffb48c',
+  glow: '#ff8352',
+}
+/** The printed trail map the valley turns into: paper by height, contour lines, trees, trail. */
+export const trailMap = {
+  paper: ['#fbe9d9', '#f7dccb', '#f2d0bc', '#ebc3ae', '#e4b7a3'],
+  line: '#cb8d80',
+  ridge: '#b3654f',
+  tree: '#406e69',
+  trail: '#1c4049',
+  red: '#b0392a',
+}

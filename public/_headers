@@ -1,0 +1,8 @@
+/opengraph-image
+  Content-Type: image/jpeg
+
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/journey/*
+  Cache-Control: public, max-age=604800
