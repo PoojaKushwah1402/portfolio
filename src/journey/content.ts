@@ -311,7 +311,7 @@ export type ContactName = 'LinkedIn' | 'GitHub' | 'Instagram' | 'Email'
 const links: { name: ContactName; handle: string; href: string }[] = [
   { name: 'LinkedIn', handle: 'poojakushwah1402', href: 'https://www.linkedin.com/in/poojakushwah1402/' },
   { name: 'GitHub', handle: 'PoojaKushwah1402', href: 'https://github.com/PoojaKushwah1402' },
-  { name: 'Instagram', handle: '@pjk1402', href: 'https://www.instagram.com/pjk1402/' },
+  { name: 'Instagram', handle: '@poo_2510_', href: 'https://www.instagram.com/poo_2510_/' },
   { name: 'Email', handle: 'pookus7790@gmail.com', href: 'mailto:pookus7790@gmail.com' },
 ]
 

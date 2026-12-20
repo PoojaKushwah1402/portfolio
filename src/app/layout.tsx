@@ -84,7 +84,7 @@ const personJsonLd = {
   sameAs: [
     'https://www.linkedin.com/in/poojakushwah1402/',
     'https://github.com/PoojaKushwah1402',
-    'https://www.instagram.com/pjk1402/',
+    'https://www.instagram.com/poo_2510_/',
   ],
   email: 'mailto:pookus7790@gmail.com',
 }
