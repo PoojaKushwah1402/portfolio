@@ -3,7 +3,6 @@ export const person = {
   role: 'Senior Full Stack Engineer',
   trait: 'Product-minded, full ownership',
   open: 'Open to new roles',
-  place: 'Dubai, UAE',
   timeZone: 'Asia/Dubai',
   currently: [
     'reachable. always. especially for the complex problems.',

@@ -119,12 +119,18 @@ h2,
   content: ' · ';
 }
 .role strong {
+  display: block;
   color: var(--accent);
   font-weight: 720;
 }
-.status {
-  display: block;
-  font-weight: 600;
+/* bottom left, where the ending has its last line */
+.clock {
+  left: var(--edge);
+  bottom: clamp(16px, 4svh, 38px);
+  font-size: 17px;
+  font-weight: 620;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 .currently {
   display: grid;
@@ -431,6 +437,9 @@ h2,
 }
 /* Narrow screens: the poster stands on the far side of its card, both in the lower part, with the road beside them */
 @media (max-width: 999px) {
+  .clock {
+    display: none;
+  }
   .stop {
     position: absolute;
     inset: 0 14px 14px;
@@ -572,9 +581,6 @@ h2,
   .opening .role {
     width: auto;
     margin: 0 var(--edge);
-  }
-  .role time {
-    display: none;
   }
   .currently {
     font-size: 17px;

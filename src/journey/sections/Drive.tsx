@@ -15,10 +15,7 @@ export default function Drive() {
           <p className="role" data-opening data-depth="42" data-depth-stacked="40">
             {person.role}
             <span className="trait">{person.trait}</span>
-            <span className="status">
-              <strong>{person.open}</strong> · {person.place}
-              <LocalTime timeZone={person.timeZone} />
-            </span>
+            <strong>{person.open}</strong>
             <Currently lines={person.currently} />
           </p>
           <p className="painted">{person.line.join(' ')}</p>
@@ -32,6 +29,9 @@ export default function Drive() {
               ))}
             </dl>
           </div>
+          <p className="clock" data-opening data-depth="22">
+            <LocalTime timeZone={person.timeZone} />
+          </p>
         </header>
         <section id="work" aria-label="The receipts">
           {road.map((company, i) => <Company key={company.id} company={company} index={i} />)}

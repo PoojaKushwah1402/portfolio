@@ -15,5 +15,5 @@ export default function LocalTime({ timeZone }: { timeZone: string }) {
     return () => clearInterval(timer)
   }, [timeZone])
 
-  return time ? <time> · {time} local</time> : null
+  return time ? <>It&apos;s <time>{time}</time> where I am</> : null
 }
